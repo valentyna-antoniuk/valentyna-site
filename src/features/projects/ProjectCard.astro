@@ -5,9 +5,10 @@ type Props = {
   name?: string;
   title: string;
   imgUrl: string;
+  url?: string;
 };
 
-const { imgUrl, title, name } = Astro.props;
+const { imgUrl, title, name, url } = Astro.props;
 ---
 
 <div class="blog-card alt">
@@ -19,16 +20,27 @@ const { imgUrl, title, name } = Astro.props;
     <p><slot /></p>
     <p class="read-more">
       {
-        name ? (
+        url && (
+          <a
+            class="visit-site"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Site
+          </a>
+        )
+      }
+      {
+        name && (
           <a href={`/pet-project/${name}`}>
             <Button firstColor="#7eb3ff" secondColor="#758cff">
               Read More
             </Button>
           </a>
-        ) : (
-          <div class="ribbon">in development</div>
         )
       }
+      {!name && <div class="ribbon">in development</div>}
     </p>
   </div>
 </div>
@@ -76,6 +88,9 @@ const { imgUrl, title, name } = Astro.props;
       position: relative;
       z-index: 1;
       overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
 
       h1 {
         line-height: 1;
@@ -98,7 +113,28 @@ const { imgUrl, title, name } = Astro.props;
       }
 
       .read-more {
-        text-align: right;
+        margin-top: auto;
+        padding-top: 1rem;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .visit-site {
+        color: #758cff;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: bold;
+        line-height: normal;
+        padding: 12px 24px;
+        border-radius: 8px;
+        background-color: rgba(#758cff, 0.08);
+        transition: background-color 0.2s ease;
+        &:hover,
+        &:focus-visible {
+          background-color: rgba(#758cff, 0.16);
+        }
       }
     }
 
